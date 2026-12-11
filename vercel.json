@@ -1,6 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "buildCommand": "curl -fsSL -o /tmp/f.tar.xz https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.50.3-stable.tar.xz && tar -xJf /tmp/f.tar.xz -C /tmp && git config --global --add safe.directory /tmp/flutter && export PATH=/tmp/flutter/bin:$PATH && flutter build web --release",
+  "buildCommand": "curl -fsSL https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.50.3-stable.tar.xz | tar -xJ -C /tmp && git config --global --add safe.directory /tmp/flutter && /tmp/flutter/bin/flutter build web --release",
   "outputDirectory": "build/web"
 }
