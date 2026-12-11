@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Builds the Flutter web bundle for Vercel.
+# Vercel's build image has no Flutter SDK, so the stable release archive is
+# downloaded here and the release build is produced into build/web.
+set -euo pipefail
+
+FLUTTER_VERSION="${FLUTTER_VERSION:-3.50.3}"
+ARCHIVE=/tmp/flutter.tar.xz
+
+echo "Downloading Flutter ${FLUTTER_VERSION}"
+curl -fsSL -o "$ARCHIVE" \
+  "https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_${FLUTTER_VERSION}-stable.tar.xz"
+
+echo "Extracting Flutter"
+tar -xJf "$ARCHIVE" -C /tmp
+
+# The builder runs as root while the archive is owned by another uid, which
+# makes git inside the SDK refuse to run without this.
+git config --global --add safe.directory /tmp/flutter || true
+
+export PATH="/tmp/flutter/bin:$PATH"
+flutter --version
+flutter build web --release
+
+echo "Build finished: $(du -sh build/web | cut -f1) in build/web"
