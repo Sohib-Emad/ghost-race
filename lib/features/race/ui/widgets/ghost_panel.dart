@@ -49,35 +49,44 @@ class GhostPanel extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
-                MicroLabel(focus == null ? 'Idle' : (focus.isAttack ? 'Pushing the hardest problem' : 'Working on')),
-                const SizedBox(height: AppSpacing.xs),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.baseline,
-                  textBaseline: TextBaseline.alphabetic,
-                  children: <Widget>[
-                    Text(
-                      focusProblem.index,
-                      style: AppType.numeric(18, color: AppPalette.ghost, weight: FontWeight.w600),
-                    ),
-                    const SizedBox(width: AppSpacing.sm),
-                    Expanded(
-                      child: Text(
-                        focusProblem.name,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: AppType.bodyStrong,
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: AppSpacing.xs),
-                Text(
+                MicroLabel(
                   focus == null
-                      ? 'Nothing on the clock.'
-                      : 'for ${formatClock(session.elapsedSeconds - focus.sinceSeconds)}'
-                          '${focus.rejectedAttempts > 0 ? ' · ${focus.rejectedAttempts} rejected' : ''}',
-                  style: AppType.body.copyWith(color: AppPalette.textMuted, fontSize: 11.5),
+                      ? 'Idle'
+                      : (focus.isAttack ? 'Pushing the hardest problem' : 'Working on'),
                 ),
+                const SizedBox(height: AppSpacing.xs),
+                if (focus == null)
+                  Text(
+                    'Nothing on the clock.',
+                    style: AppType.body.copyWith(color: AppPalette.textMuted, fontSize: 11.5),
+                  )
+                else ...<Widget>[
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.baseline,
+                    textBaseline: TextBaseline.alphabetic,
+                    children: <Widget>[
+                      Text(
+                        focusProblem.index,
+                        style: AppType.numeric(18, color: AppPalette.ghost, weight: FontWeight.w600),
+                      ),
+                      const SizedBox(width: AppSpacing.sm),
+                      Expanded(
+                        child: Text(
+                          focusProblem.name,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppType.bodyStrong,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: AppSpacing.xs),
+                  Text(
+                    'for ${formatClock(session.elapsedSeconds - focus.sinceSeconds)}'
+                    '${focus.rejectedAttempts > 0 ? ' · ${focus.rejectedAttempts} rejected' : ''}',
+                    style: AppType.body.copyWith(color: AppPalette.textMuted, fontSize: 11.5),
+                  ),
+                ],
               ],
             ),
           ),
