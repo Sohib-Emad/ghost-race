@@ -174,8 +174,6 @@ class _DeltaColumn extends StatelessWidget {
             level ? '0' : formatSignedPoints(snapshot.delta),
             style: AppType.numeric(22, color: color, weight: FontWeight.w600),
           ),
-          const SizedBox(height: AppSpacing.xs),
-          MicroLabel('pts'),
           const SizedBox(height: AppSpacing.md),
           Container(
             height: 1,
