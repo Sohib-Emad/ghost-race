@@ -34,11 +34,13 @@ class AppSpacing {
 class AppType {
   const AppType._();
 
-  static const String sans = 'PlexSans';
-  static const String mono = 'PlexMono';
+  /// No bundled fonts: the app uses the platform stack (Roboto on Android and
+  /// web, SF on iOS) so a fresh clone builds with zero asset dependencies.
+  /// Numerals keep tabular figures, so a ticking clock does not jitter.
+  static const String? sans = null;
+  static const String? mono = null;
 
   static const TextStyle micro = TextStyle(
-    fontFamily: sans,
     fontSize: 10,
     height: 1.2,
     letterSpacing: 1.4,
@@ -47,7 +49,6 @@ class AppType {
   );
 
   static const TextStyle label = TextStyle(
-    fontFamily: sans,
     fontSize: 12,
     height: 1.3,
     letterSpacing: 0.1,
@@ -56,14 +57,12 @@ class AppType {
   );
 
   static const TextStyle body = TextStyle(
-    fontFamily: sans,
     fontSize: 13,
     height: 1.45,
     color: AppPalette.textSecondary,
   );
 
   static const TextStyle bodyStrong = TextStyle(
-    fontFamily: sans,
     fontSize: 13,
     height: 1.45,
     fontWeight: FontWeight.w600,
@@ -71,7 +70,6 @@ class AppType {
   );
 
   static const TextStyle title = TextStyle(
-    fontFamily: sans,
     fontSize: 15,
     height: 1.25,
     fontWeight: FontWeight.w600,
@@ -80,7 +78,6 @@ class AppType {
   );
 
   static const TextStyle headline = TextStyle(
-    fontFamily: sans,
     fontSize: 20,
     height: 1.2,
     fontWeight: FontWeight.w600,
@@ -96,7 +93,6 @@ class AppType {
     double letterSpacing = -0.6,
   }) {
     return TextStyle(
-      fontFamily: mono,
       fontSize: size,
       height: 1.0,
       fontWeight: weight,
@@ -127,7 +123,6 @@ class AppTheme {
       colorScheme: scheme,
       scaffoldBackgroundColor: AppPalette.bg,
       canvasColor: AppPalette.bg,
-      fontFamily: AppType.sans,
       splashFactory: NoSplash.splashFactory,
       highlightColor: Colors.transparent,
       hoverColor: const Color(0x0DFFFFFF),
@@ -155,7 +150,7 @@ class AppTheme {
       ),
       tooltipTheme: const TooltipThemeData(
         decoration: BoxDecoration(color: AppPalette.surfaceRaised, borderRadius: BorderRadius.all(Radius.circular(3))),
-        textStyle: TextStyle(fontFamily: AppType.sans, fontSize: 11.5, color: AppPalette.textPrimary),
+        textStyle: TextStyle(fontSize: 11.5, color: AppPalette.textPrimary),
         waitDuration: Duration(milliseconds: 350),
       ),
       inputDecorationTheme: InputDecorationTheme(
