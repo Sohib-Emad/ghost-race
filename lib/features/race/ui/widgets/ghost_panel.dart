@@ -90,7 +90,7 @@ class GhostPanel extends StatelessWidget {
                 Text('none left', style: AppType.body.copyWith(fontSize: 11.5))
               else ...<Widget>[
                 Text(
-                  '${next.problemIndex} in ${formatClock(session.snapshot.secondsToNextGhostEvent ?? 0)}',
+                  '${next.problemIndex}  ·  ${formatClock(session.snapshot.secondsToNextGhostEvent ?? 0)}',
                   style: AppType.numeric(12, color: AppPalette.textPrimary),
                 ),
                 const Spacer(),
