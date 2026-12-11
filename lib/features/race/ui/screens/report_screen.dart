@@ -182,7 +182,11 @@ class _Stats extends StatelessWidget {
         value: report.longestGapSeconds == null ? '—' : formatClock(report.longestGapSeconds!),
         sub: report.longestGapProblem == null ? null : 'before ${report.longestGapProblem}',
       ),
-      _Stat(label: 'Time between solves', value: formatClock(report.teamIdleSeconds)),
+      _Stat(
+        label: 'Idle between solves',
+        value: formatClock(report.teamIdleSeconds),
+        sub: 'total gaps, first solve excluded',
+      ),
       _Stat(
         label: 'Problems left',
         value: '${report.problems.where((ProblemBreakdown p) => p.teamSeconds == null).length}',
